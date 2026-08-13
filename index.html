@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Teste Supabase</title>
+</head>
+
+<body>
+
+	<h1>Teste do arquivo</h1>
+
+	<p id="resultado">Carregando...</p>
+
+	<script>
+
+		const URL_ARQUIVO =
+			"https://gktajxcwkdkuunhonicq.supabase.co";
+
+
+		async function carregar() {
+
+			try {
+
+				const resposta = await fetch(URL_ARQUIVO);
+
+				if (!resposta.ok) {
+					throw new Error(
+						"Erro HTTP: " + resposta.status
+					);
+				}
+
+				const texto = await resposta.text();
+
+				document.getElementById("resultado").textContent =
+					texto || "O arquivo está vazio.";
+
+			} catch (erro) {
+
+				document.getElementById("resultado").textContent =
+					"Erro: " + erro.message;
+
+				console.error(erro);
+			}
+		}
+
+
+		carregar();
+
+	</script>
+
+</body>
+</html>
